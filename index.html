@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shoply — Sample E-commerce Frontend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <h1 class="brand">Shoply</h1>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search products, e.g. 'shirt'..." />
+        <select id="sortSelect" aria-label="Sort">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating-desc">Rating: High → Low</option>
+        </select>
+      </div>
+
+      <div class="tools">
+        <select id="categorySelect">
+          <option value="all">All categories</option>
+        </select>
+        <button id="cartBtn" class="cart-btn" aria-label="Open cart">
+          🛒 <span id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Sidebar filters -->
+    <aside class="sidebar">
+      <section class="filter-card">
+        <h3>Filters</h3>
+        <label>Price range</label>
+        <div class="range-row">
+          <input id="minPrice" type="number" placeholder="Min" min="0" />
+          <input id="maxPrice" type="number" placeholder="Max" min="0" />
+        </div>
+        <label>Minimum rating</label>
+        <select id="minRating">
+          <option value="0">Any</option>
+          <option value="3">3 ★ & up</option>
+          <option value="4">4 ★ & up</option>
+        </select>
+        <button id="applyFilters" class="btn">Apply</button>
+        <button id="clearFilters" class="btn btn-ghost">Clear</button>
+      </section>
+      <section class="info-card">
+        <h4>Tips</h4>
+        <p>Click a product to view details. Add to cart and checkout (simulated).</p>
+      </section>
+    </aside>
+
+    <!-- Product list -->
+    <section class="products" id="productsGrid" aria-live="polite">
+      <!-- Product cards injected by JS -->
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <div id="cartDrawer" class="cart-drawer hidden" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="closeCart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <!-- items injected -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="totals">
+        <div>Subtotal: <strong id="subtotal">₹0</strong></div>
+        <div>Shipping: <strong id="shipping">₹0</strong></div>
+        <div>Total: <strong id="total">₹0</strong></div>
+      </div>
+
+      <button id="checkoutBtn" class="btn checkout">Checkout</button>
+      <button id="clearCart" class="btn btn-ghost">Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">✕</button>
+      <div class="modal-body">
+        <img id="modalImage" src="" alt="product image" />
+        <div class="modal-info">
+          <h2 id="modalTitle">Product Title</h2>
+          <p id="modalDesc">Description</p>
+          <div class="meta">
+            <div>Price: <strong id="modalPrice">₹0</strong></div>
+            <div>Rating: <strong id="modalRating">0</strong></div>
+            <div>Category: <strong id="modalCategory">—</strong></div>
+          </div>
+
+          <div class="modal-actions">
+            <input id="modalQty" type="number" min="1" value="1" />
+            <button id="modalAdd" class="btn">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout success (simulated) -->
+  <div id="checkoutModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content small">
+      <button id="closeCheckout" class="modal-close">✕</button>
+      <div class="checkout-body">
+        <h2>Checkout</h2>
+        <form id="checkoutForm">
+          <label>
+            Full name
+            <input id="fullname" type="text" required />
+          </label>
+          <label>
+            Email
+            <input id="email" type="email" required />
+          </label>
+          <label>
+            Address
+            <input id="address" type="text" required />
+          </label>
+
+          <div class="row">
+            <label>
+              City
+              <input id="city" type="text" required />
+            </label>
+            <label>
+              Pincode
+              <input id="pincode" type="text" required />
+            </label>
+          </div>
+
+          <button type="submit" class="btn checkout">Place order (simulate)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Shoply — Demo e-commerce frontend • Built with HTML/CSS/JS</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
